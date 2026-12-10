@@ -1987,29 +1987,6 @@
         }
 
         /* ===================================================================
-           HIGGSFIELD PROXY VIDEO REFRESH (keeps CDN fallback if offline)
-           =================================================================== */
-        function refreshVideoFromProxy(videoEl, shareUrl) {
-          if (!videoEl) return;
-          fetch('/api/higgsfield-video?url=' + encodeURIComponent(shareUrl))
-            .then(function (res) {
-              return res.ok ? res.json() : null;
-            })
-            .then(function (data) {
-              if (data && data.success && data.url && videoEl.src !== data.url) {
-                var wasReady = videoEl.readyState >= 2;
-                if (!wasReady) {
-                  videoEl.src = data.url;
-                  videoEl.load();
-                }
-              }
-            })
-            .catch(function () {
-              /* Silently preserve hardcoded CloudFront fallback URL */
-            });
-        }
-
-        /* ===================================================================
            SCROLL-DRIVEN VIDEO SCRUBBING WITH !video.seeking GUARD
            =================================================================== */
         var heroSection = document.getElementById('hero-section');
@@ -2770,9 +2747,6 @@
           renderBag();
           initCardTilt();
           requestAnimationFrame(scrubLoop);
-
-          refreshVideoFromProxy(heroVideo, 'https://higgsfield.ai/s/keldUFnImRA');
-          refreshVideoFromProxy(revealVideo, 'https://higgsfield.ai/s/iK6bYyCxd0I');
 
           var startAnimations = function () {
             syncFooterSpacer();

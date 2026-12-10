@@ -11,9 +11,7 @@ OYLA Studio is an editorial storefront for a Berlin-based handcrafted jewelry co
 
 ## Live site
 
-Deployment is pending. The site uses a Node.js video refresh endpoint and is configured for Render with `render.yaml`.
-
-The current video resolver uses public share URLs and does not require an API key. Keep any future credentials in the hosting provider's environment settings, never in the repository.
+https://muusayedwork-sys.github.io/oyla-studio-site/
 
 ## Run locally
 
@@ -21,11 +19,12 @@ The current video resolver uses public share URLs and does not require an API ke
 
 1. Install dependencies with `npm install`.
 2. Start the development server with `npm run dev`.
-3. Open the local URL printed by the server (normally `http://localhost:3000`).
+3. Open the local URL printed by Vite (normally `http://localhost:5173`).
+4. Create a production build with `npm run build`.
 
 ## Technology
 
-The site uses HTML, CSS, JavaScript, TypeScript, Vite, and Node.js with Express.
+The site uses HTML, CSS, JavaScript, TypeScript, and Vite.
 
 ## Owner
 
