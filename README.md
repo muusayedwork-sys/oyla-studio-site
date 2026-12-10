@@ -28,4 +28,4 @@ The site uses HTML, CSS, JavaScript, TypeScript, and Vite.
 
 ## Owner
 
-Muu Sayed — [@muusayedwork-sys](https://github.com/muusayedwork-sys)
+MuuSaYed — [@muusayedwork-sys](https://github.com/muusayedwork-sys)
