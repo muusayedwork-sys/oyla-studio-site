@@ -1,0 +1,2809 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Muu Sayed" />
+    <title>OYLA — Measured Purity | Handcrafted Rings Studio</title>
+    <meta
+      name="description"
+      content="Luxury handcrafted rings studio based in Berlin, est. 2019. Oxidized silver, blackened bronze, and raw brass crafted one piece at a time."
+    />
+    <meta property="og:title" content="OYLA — Measured Purity | Handcrafted Rings Studio" />
+    <meta
+      property="og:description"
+      content="Luxury handcrafted rings studio based in Berlin, est. 2019. Oxidized silver, blackened bronze, and raw brass crafted one piece at a time."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Instrument Serif, Inter Tight, Cormorant Garamond, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-primary-text: #000000;
+        --color-demoted-text: #000000;
+        --color-divider: #000000;
+        --color-brand: #A3111E;
+        --font-stack: 'Inter Tight', 'Inter', Arial, sans-serif;
+        --font-display: 'Instrument Serif', Georgia, serif;
+
+        /* Light-Leak colour tokens harmonized for OYLA crimson + molten gold/silver palette */
+        --ink: #2B0409;
+        --ink-2: #A3111E;
+        --ink-3: #F0A35E;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background-color: var(--color-bg);
+        color: var(--color-primary-text);
+        font-family: var(--font-stack);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Top Crimson Scroll Progress Hairline */
+      .scroll-progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-brand);
+        transform-origin: left center;
+        transform: scaleX(0);
+        z-index: 150;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      body {
+        background-color: var(--color-bg);
+        color: var(--color-primary-text);
+        font-family: var(--font-stack);
+        overflow-x: hidden;
+        line-height: 1.4;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 3px;
+      }
+
+      /* =====================================================================
+         68 Light-Leak — cinematic colour veils wash diagonally through text
+         Adapted to OYLA crimson (#A3111E) & molten ember (#F0A35E / #FFF3E4)
+         ===================================================================== */
+      .fx-lightleak {
+        position: relative;
+        display: inline-block;
+        font: 600 clamp(15px, 2.2vw, 34px) / 1.05 "JetBrains Mono", monospace;
+        letter-spacing: 0.1em;
+        color: var(--ink);
+        isolation: isolate;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .fx-lightleak::before,
+      .fx-lightleak::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        mix-blend-mode: screen;
+      }
+
+      .fx-lightleak::before {
+        background: linear-gradient(
+            118deg,
+            transparent 12%,
+            #A3111E 34%,
+            #EE6C4D 43%,
+            #FFF2DF 48%,
+            transparent 62%
+          )
+          120% 0 / 240% 100%;
+        filter: blur(0.35px);
+        animation: fx-lightleak-a 4.4s ease-in-out infinite;
+      }
+
+      .fx-lightleak::after {
+        background: linear-gradient(
+            248deg,
+            transparent 18%,
+            var(--ink-3) 38%,
+            var(--ink-2) 48%,
+            transparent 68%
+          )
+          -20% 0 / 240% 100%;
+        opacity: 0.92;
+        animation: fx-lightleak-b 5.6s ease-in-out infinite;
+      }
+
+      @keyframes fx-lightleak-a {
+        0%,
+        100% {
+          background-position: 130% 0;
+          opacity: 0.16;
+        }
+        42% {
+          background-position: -30% 0;
+          opacity: 1;
+        }
+      }
+
+      @keyframes fx-lightleak-b {
+        0%,
+        100% {
+          background-position: -30% 0;
+          opacity: 0.14;
+        }
+        55% {
+          background-position: 130% 0;
+          opacity: 0.95;
+        }
+      }
+
+      .fx-lightleak-plate {
+        display: inline-flex;
+        align-items: center;
+        filter: drop-shadow(0 2px 14px rgba(255, 255, 255, 0.72));
+      }
+
+      .fx-lightleak--compact {
+        font-size: clamp(14px, 1.55vw, 24px);
+      }
+
+      /* =====================================================================
+         1. FIXED HEADER
+         ===================================================================== */
+      .site-header {
+        position: fixed;
+        top: 32px;
+        left: 32px;
+        right: 32px;
+        height: 30px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .site-header > * {
+        pointer-events: auto;
+      }
+
+      .header-logo {
+        display: inline-flex;
+        align-items: center;
+        transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .header-logo:hover {
+        opacity: 0.7;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 194px;
+      }
+
+      .header-link {
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        color: var(--color-brand);
+        white-space: nowrap;
+        transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .header-link:hover {
+        opacity: 0.7;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .hamburger-btn {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        min-width: 30px;
+        min-height: 30px;
+        padding: 4px 0;
+        transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .hamburger-btn:hover {
+        opacity: 0.7;
+      }
+
+      .hamburger-line {
+        display: block;
+        width: 30px;
+        height: 2.2px;
+        background-color: var(--color-brand);
+        transition: transform 0.25s ease;
+      }
+
+      .bag-btn {
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: var(--color-brand);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .bag-btn:hover {
+        opacity: 0.7;
+      }
+
+      /* =====================================================================
+         MAIN FLOW WRAPPER (sits above fixed footer)
+         ===================================================================== */
+      .page-main {
+        position: relative;
+        z-index: 10;
+        background-color: var(--color-bg);
+      }
+
+      /* =====================================================================
+         2. SCROLL-DRIVEN VIDEO HERO SECTION
+         ===================================================================== */
+      .hero-section {
+        position: relative;
+        height: 500vh;
+        background-color: #000000;
+        z-index: 10;
+      }
+
+      .hero-sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        background-color: #000000;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 48px;
+        overflow: hidden;
+      }
+
+      /* Fallback bright silver studio veil until video frame paints */
+      .hero-sticky::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 60% 45%, #f7f6f3 0%, #eae8e3 55%, #dcd9d2 100%);
+        z-index: 0;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+      }
+
+      .hero-sticky.video-ready::before {
+        opacity: 0;
+      }
+
+      .hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .video-overlay {
+        display: none;
+        background: transparent;
+      }
+
+      .hero-bottom-bar {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .hero-content {
+        max-width: 700px;
+        text-align: left;
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 6vw, 72px);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -1px;
+        color: #000000;
+      }
+
+      .hero-title-line {
+        display: block;
+        overflow: hidden;
+      }
+
+      .hero-title-line-inner {
+        display: inline-block;
+      }
+
+      .hero-char {
+        display: inline-block;
+        will-change: transform, opacity, filter;
+      }
+
+      .hero-char-space {
+        width: 0.25em;
+      }
+
+      /* Capsule Button Pattern (DISCOVER / VIEW COLLECTION / SUBSCRIBE) */
+      .capsule-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background-color: #ffffff;
+        color: #000000;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 100px;
+        padding: 4px 4px 4px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+          color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .capsule-btn--hero {
+        margin-top: 10px;
+      }
+
+      .capsule-btn-circle {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: #2e2e2e;
+        flex-shrink: 0;
+        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .capsule-btn-circle::before,
+      .capsule-btn-circle::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #ffffff;
+        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .capsule-btn-circle::before {
+        width: 10px;
+        height: 1.5px;
+      }
+
+      .capsule-btn-circle::after {
+        width: 1.5px;
+        height: 10px;
+      }
+
+      .capsule-btn:hover {
+        background-color: #000000;
+        color: #ffffff;
+        border-color: #000000;
+      }
+
+      .capsule-btn:hover .capsule-btn-circle {
+        background-color: #ffffff;
+        transform: rotate(90deg);
+      }
+
+      .capsule-btn:hover .capsule-btn-circle::before,
+      .capsule-btn:hover .capsule-btn-circle::after {
+        background-color: #000000;
+      }
+
+      .hero-signature {
+        flex-shrink: 0;
+        will-change: transform, opacity, filter;
+      }
+
+      /* =====================================================================
+         3. HORIZONTAL PRODUCT CAROUSEL (Awards Section)
+         ===================================================================== */
+      .awards-section {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        border-top: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+        background-color: var(--color-bg);
+        z-index: 10;
+      }
+
+      .awards-grid {
+        display: flex;
+        flex-direction: row;
+        width: max-content;
+        height: 100%;
+        will-change: transform;
+      }
+
+      .award-card {
+        position: relative;
+        width: 33.333vw;
+        height: 100%;
+        border-right: 1px solid var(--color-divider);
+        background-color: var(--color-bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(40px, 8vh, 80px) 48px;
+        gap: clamp(24px, 4vh, 48px);
+        cursor: pointer;
+        perspective: 1100px;
+        overflow: hidden;
+        transition: background-color 0.25s ease;
+      }
+
+      .award-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(240, 163, 94, 0.14),
+          rgba(163, 17, 30, 0.06) 38%,
+          transparent 70%
+        );
+        transition: opacity 0.35s ease;
+        z-index: 1;
+      }
+
+      .award-card:hover {
+        background-color: #faf9f7;
+      }
+
+      .award-card:hover::after {
+        opacity: 1;
+      }
+
+      .award-img-wrap {
+        height: 280px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .award-img {
+        max-height: 280px;
+        max-width: 85%;
+        object-fit: contain;
+        filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.08));
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .award-card:hover .award-img {
+        transform: scale(1.06) translateY(-4px);
+        filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.14));
+      }
+
+      .award-meta {
+        position: relative;
+        z-index: 2;
+      }
+
+      .award-img-fallback {
+        display: none;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 22px;
+        color: var(--color-primary-text);
+        background: radial-gradient(circle, #f7f7f5 0%, #eae8e3 100%);
+      }
+
+      .award-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .award-title {
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: -0.2px;
+        color: var(--color-primary-text);
+      }
+
+      .award-price {
+        font-size: 16px;
+        font-weight: 500;
+        opacity: 0.6;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .award-quick-action {
+        margin-top: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-brand);
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .award-card:hover .award-quick-action,
+      .award-card:focus-visible .award-quick-action {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Phase 2 Video Reveal */
+      .video-scaling-wrapper {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 20;
+        will-change: width;
+        pointer-events: none;
+        background-color: #000000;
+      }
+
+      .reveal-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        pointer-events: none;
+      }
+
+      .carousel-signature {
+        position: absolute;
+        bottom: 24px;
+        left: 48px;
+        z-index: 25;
+        pointer-events: none;
+      }
+
+      /* =====================================================================
+         4. TWO-COLUMN STATS & COPY SECTION
+         ===================================================================== */
+      .story-section {
+        display: grid;
+        grid-template-columns: 50% 50%;
+        border-bottom: 1px solid var(--color-divider);
+        background-color: var(--color-bg);
+        position: relative;
+        z-index: 10;
+      }
+
+      .story-left {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 48px 96px 48px 48px;
+      }
+
+      .story-left-top {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .story-heading {
+        font-family: var(--font-display);
+        font-size: clamp(32px, 4vw, 42px);
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--color-primary-text);
+        text-wrap: balance;
+      }
+
+      .story-paragraphs {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .story-paragraph {
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.2px;
+        color: var(--color-primary-text);
+      }
+
+      .story-left-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .story-right {
+        border-left: 1px solid var(--color-divider);
+      }
+
+      .stat-card {
+        padding: 48px;
+        min-height: 45vh;
+        border-bottom: 1px solid var(--color-divider);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .stat-card:last-child {
+        border-bottom: none;
+      }
+
+      .stomp-wrapper {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stomp-stack {
+        display: block;
+      }
+
+      .heading-style-h1 {
+        font-family: var(--font-display);
+        font-size: clamp(46px, 5.5vw, 70px);
+        font-weight: 400;
+        letter-spacing: -1.5px;
+        line-height: 0.95;
+        color: var(--color-primary-text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stomp-stack .heading-style-h1:first-child {
+        display: none;
+      }
+
+      .stat-char {
+        display: inline-block;
+      }
+
+      .stat-char-space {
+        width: 0.22em;
+      }
+
+      .detail-paragraph {
+        font-size: 24px;
+        font-weight: 400;
+        padding-top: 42px;
+        line-height: 1.2;
+        letter-spacing: -0.2px;
+        color: var(--color-primary-text);
+      }
+
+      .detail-word {
+        display: inline-block;
+      }
+
+      .card-subtext {
+        font-size: 13px;
+        margin-top: 12px;
+        color: var(--color-primary-text);
+        opacity: 0.72;
+      }
+
+      /* =====================================================================
+         5. FOOTER (Fixed Reveal Pattern)
+         ===================================================================== */
+      .footer-spacer {
+        height: 0px;
+        pointer-events: none;
+        background: transparent;
+      }
+
+      .site-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1;
+        background-color: var(--color-bg);
+        padding: 80px 48px 40px 48px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1.5fr;
+        gap: 48px;
+      }
+
+      .footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-head-link {
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: -0.2px;
+        margin-bottom: 24px;
+        transition: opacity 0.2s ease;
+      }
+
+      .footer-head-link:hover {
+        opacity: 0.6;
+      }
+
+      .footer-credits {
+        font-size: 18px;
+        line-height: 1.35;
+        color: var(--color-primary-text);
+      }
+
+      .footer-links-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-link {
+        font-size: 18px;
+        font-weight: 400;
+        text-align: left;
+        transition: opacity 0.2s ease;
+      }
+
+      .footer-link:hover {
+        opacity: 0.6;
+      }
+
+      .footer-newsletter-heading {
+        font-size: 18px;
+        font-weight: 400;
+        margin-bottom: 14px;
+      }
+
+      .footer-newsletter-desc {
+        font-size: 18px;
+        line-height: 1.35;
+        max-width: 380px;
+        margin-bottom: 24px;
+      }
+
+      .newsletter-form {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background-color: #f7f7f5;
+        border-radius: 100px;
+        padding: 6px 6px 6px 24px;
+        width: 100%;
+        max-width: 440px;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .newsletter-form:focus-within {
+        box-shadow: 0 0 0 1px #000000;
+      }
+
+      .newsletter-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 14px;
+        color: #000000;
+        outline: none;
+      }
+
+      .newsletter-input::placeholder {
+        color: rgba(0, 0, 0, 0.5);
+      }
+
+      .newsletter-feedback {
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--color-brand);
+        min-height: 20px;
+      }
+
+      .footer-bottom-bar {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--color-divider);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .footer-location-stamp {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(0, 0, 0, 0.65);
+      }
+
+      /* =====================================================================
+         DRAWERS & MODALS (Bag, Menu, Product Detail, Studio Info)
+         ===================================================================== */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(3px);
+        z-index: 190;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+
+      .drawer-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .side-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: min(440px, 100vw);
+        background-color: #ffffff;
+        border-left: 1px solid #000000;
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 32px;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .side-drawer--left {
+        right: auto;
+        left: 0;
+        border-left: none;
+        border-right: 1px solid #000000;
+        transform: translateX(-100%);
+      }
+
+      .side-drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #000000;
+      }
+
+      .drawer-title {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .drawer-close {
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-brand);
+        min-height: 40px;
+        padding: 0 8px;
+      }
+
+      .drawer-close:hover {
+        opacity: 0.7;
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px 0;
+      }
+
+      .drawer-nav-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .drawer-nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+        font-family: var(--font-display);
+        font-size: 34px;
+        color: #000000;
+        text-align: left;
+        transition: color 0.2s ease, padding-left 0.2s ease;
+      }
+
+      .drawer-nav-item:hover {
+        color: var(--color-brand);
+        padding-left: 8px;
+      }
+
+      .drawer-nav-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        opacity: 0.55;
+      }
+
+      .bag-items {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .bag-item {
+        display: grid;
+        grid-template-columns: 72px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      }
+
+      .bag-item-img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        background: #f7f7f5;
+        padding: 6px;
+      }
+
+      .bag-item-name {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .bag-item-meta {
+        font-size: 13px;
+        opacity: 0.65;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bag-qty {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .bag-qty button {
+        width: 26px;
+        height: 26px;
+        border: 1px solid #000000;
+        border-radius: 50%;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .bag-qty button:hover {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      .drawer-footer {
+        border-top: 1px solid #000000;
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .bag-total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .center-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -48%) scale(0.97);
+        width: min(680px, calc(100vw - 32px));
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        background-color: #ffffff;
+        border: 1px solid #000000;
+        z-index: 210;
+        padding: 36px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .center-modal.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .modal-product-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .modal-product-img {
+        width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+        background: #f7f7f5;
+        padding: 20px;
+      }
+
+      .size-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0 24px;
+      }
+
+      .size-btn {
+        min-width: 44px;
+        height: 40px;
+        padding: 0 10px;
+        border: 1px solid rgba(0, 0, 0, 0.25);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        transition: all 0.15s ease;
+      }
+
+      .size-btn.is-active {
+        background-color: #000000;
+        color: #ffffff;
+        border-color: #000000;
+      }
+
+      /* =====================================================================
+         RESPONSIVE BREAKPOINTS
+         ===================================================================== */
+      /* Tablet (769px - 1199px) */
+      @media (max-width: 1199px) and (min-width: 769px) {
+        .site-header {
+          top: 24px;
+          left: 24px;
+          right: 24px;
+        }
+
+        .header-nav {
+          gap: 100px;
+        }
+
+        .header-actions {
+          gap: 32px;
+        }
+
+        .hero-title {
+          font-size: 48px;
+        }
+
+        .award-card {
+          width: 50vw;
+        }
+
+        .story-left {
+          padding: 40px 32px;
+        }
+
+        .story-heading {
+          font-size: 30px;
+        }
+
+        .story-paragraph,
+        .detail-paragraph {
+          font-size: 18px;
+        }
+
+        .heading-style-h1 {
+          font-size: 44px !important;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-col--newsletter {
+          grid-column: span 2;
+        }
+      }
+
+      /* Mobile (<= 768px) */
+      @media (max-width: 768px) {
+        .site-header {
+          top: 16px;
+          left: 16px;
+          right: 16px;
+          height: 44px;
+        }
+
+        .header-nav {
+          gap: 24px;
+        }
+
+        .header-actions {
+          gap: 20px;
+        }
+
+        .header-link,
+        .bag-btn {
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          font-size: 14px;
+        }
+
+        .hamburger-btn {
+          min-width: 44px;
+          min-height: 44px;
+        }
+
+        .hero-sticky {
+          padding: 24px 16px;
+        }
+
+        .hero-bottom-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+        }
+
+        .hero-title {
+          font-size: 38px;
+        }
+
+        .award-card {
+          width: 85vw;
+          padding: 40px 24px;
+        }
+
+        .carousel-signature {
+          left: 16px;
+          bottom: 16px;
+        }
+
+        .story-section {
+          grid-template-columns: 1fr;
+        }
+
+        .story-left {
+          position: static;
+          height: auto;
+          padding: 48px 16px;
+          gap: 32px;
+        }
+
+        .story-right {
+          border-left: none;
+          border-top: 1px solid var(--color-divider);
+        }
+
+        .stat-card {
+          padding: 40px 16px;
+          min-height: auto;
+        }
+
+        .story-paragraph,
+        .detail-paragraph {
+          font-size: 15px;
+        }
+
+        .heading-style-h1 {
+          font-size: 34px !important;
+        }
+
+        .capsule-btn {
+          min-height: 44px;
+        }
+
+        .capsule-btn--mobile-full {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .site-footer {
+          padding: 48px 16px 32px 16px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .footer-bottom-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          margin-top: 32px;
+        }
+
+        .modal-product-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fx-lightleak::before,
+        .fx-lightleak::after {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- 1. FIXED HEADER -->
+    <header class="site-header" aria-label="Primary Navigation">
+      <a href="#top" class="header-logo" aria-label="OYLA Home">
+        <!-- Custom OYLA inline SVG (112x60 viewBox, #A3111E crimson paths, distinctive concentric-ellipse O) -->
+        <svg
+          width="112"
+          height="30"
+          viewBox="0 0 112 60"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="OYLA"
+        >
+          <!-- O: two concentric ellipses -->
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M17.5 8C8.94 8 2 17.85 2 30C2 42.15 8.94 52 17.5 52C26.06 52 33 42.15 33 30C33 17.85 26.06 8 17.5 8ZM17.5 13.5C12.35 13.5 8.2 20.88 8.2 30C8.2 39.12 12.35 46.5 17.5 46.5C22.65 46.5 26.8 39.12 26.8 30C26.8 20.88 22.65 13.5 17.5 13.5Z"
+            fill="#A3111E"
+          />
+          <ellipse
+            cx="17.5"
+            cy="30"
+            rx="5.2"
+            ry="11.5"
+            stroke="#A3111E"
+            stroke-width="1.8"
+            fill="none"
+          />
+          <!-- Y -->
+          <path
+            d="M35.5 9.5H43.2L44 10.6C42.2 11.1 41.6 11.9 42.5 13.7L49.4 28.1L56.1 13.7C57 11.9 56.3 11.1 54.4 10.6L55.1 9.5H61.5V10.7C59.8 11.1 58.9 12.1 57.7 14.6L50.8 29.4V46.2C50.8 48.6 51.5 49.4 53.9 49.9V51H42.9V49.9C45.3 49.4 46 48.6 46 46.2V30.1L38.3 14.3C37.1 11.9 36.4 11.1 34.7 10.7V9.5H35.5Z"
+            fill="#A3111E"
+          />
+          <!-- L -->
+          <path
+            d="M64.2 9.5H74.8V10.7C72.4 11.2 71.7 12 71.7 14.4V48.3H78.9C81.8 48.3 83.2 46.9 84.5 42.7L85.8 43L84.7 51H64.2V49.9C66.6 49.4 67.3 48.6 67.3 46.2V14.4C67.3 12 66.6 11.2 64.2 10.7V9.5Z"
+            fill="#A3111E"
+          />
+          <!-- A -->
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M97.4 9H99.2L108.8 46.2C109.5 48.7 110.2 49.4 111.8 49.9V51H101.8V49.9C103.8 49.5 104.3 48.8 103.8 46.5L101.6 37.6H92.5L90.4 46.2C89.8 48.7 90.4 49.4 92.6 49.9V51H85.2V49.9C86.9 49.4 87.6 48.5 88.4 45.8L97.4 9ZM97.1 18.6L93.2 34.9H100.9L97.1 18.6Z"
+            fill="#A3111E"
+          />
+        </svg>
+      </a>
+
+      <nav class="header-nav" aria-label="Header Actions">
+        <a href="#about" class="header-link" id="nav-about-link">ABOUT</a>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="open-menu-btn"
+            aria-label="Open Studio Navigation"
+            aria-expanded="false"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+
+          <button
+            type="button"
+            class="bag-btn"
+            id="open-bag-btn"
+            aria-label="Open Shopping Bag"
+          >
+            [ BAG ]
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-main" id="top">
+      <!-- 2. SCROLL-DRIVEN VIDEO HERO SECTION -->
+      <section class="hero-section" id="hero-section" aria-label="Measured Purity Hero">
+        <div class="hero-sticky" id="hero-sticky">
+          <video
+            id="hero-video"
+            class="hero-video"
+            playsinline
+            muted
+            preload="auto"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260627_212146_743b92b3-40a3-46cb-988d-7bf716564ec3.mp4"
+          ></video>
+
+          <div class="video-overlay" aria-hidden="true"></div>
+
+          <div class="hero-bottom-bar">
+            <div class="hero-content">
+              <h1 class="hero-title" id="hero-title">
+                <span class="hero-title-line">
+                  <span class="hero-title-line-inner">MEASURED</span>
+                </span>
+                <span class="hero-title-line">
+                  <span class="hero-title-line-inner">PURITY</span>
+                </span>
+              </h1>
+
+              <button
+                type="button"
+                class="capsule-btn capsule-btn--hero"
+                id="hero-discover-btn"
+              >
+                <span>DISCOVER</span>
+                <span class="capsule-btn-circle" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="hero-signature" id="hero-signature">
+              <div class="fx-lightleak-plate">
+                <div class="fx-lightleak" data-text="Created by Muu Sayed">
+                  Created by Muu Sayed
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HORIZONTAL PRODUCT CAROUSEL (Awards Section) -->
+      <section
+        class="awards-section"
+        id="collection"
+        aria-label="Handcrafted Rings Collection"
+      >
+        <div class="awards-grid" id="awards-grid">
+          <article class="award-card" data-product-index="0" tabindex="0">
+            <div class="award-img-wrap">
+              <img
+                class="award-img"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_144408_92b74dc4-ca69-412a-acfd-304f9b29eb5e_min.webp"
+                alt="Obsidian Coil handcrafted ring"
+                referrerpolicy="no-referrer"
+              />
+              <div class="award-img-fallback" aria-hidden="true">Obsidian Coil</div>
+            </div>
+            <div class="award-meta">
+              <h2 class="award-title">Obsidian Coil</h2>
+              <p class="award-price">$480</p>
+              <span class="award-quick-action">+ Inspect &amp; Add</span>
+            </div>
+          </article>
+
+          <article class="award-card" data-product-index="1" tabindex="0">
+            <div class="award-img-wrap">
+              <img
+                class="award-img"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_145142_ed02063b-d983-47d2-b60b-4b4a5a3448bd_min.webp"
+                alt="Void Arc handcrafted ring"
+                referrerpolicy="no-referrer"
+              />
+              <div class="award-img-fallback" aria-hidden="true">Void Arc</div>
+            </div>
+            <div class="award-meta">
+              <h2 class="award-title">Void Arc</h2>
+              <p class="award-price">$560</p>
+              <span class="award-quick-action">+ Inspect &amp; Add</span>
+            </div>
+          </article>
+
+          <article class="award-card" data-product-index="2" tabindex="0">
+            <div class="award-img-wrap">
+              <img
+                class="award-img"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_144747_f21bc119-e460-45be-a071-851291bd71c5_min.webp"
+                alt="Onyx Hex handcrafted ring"
+                referrerpolicy="no-referrer"
+              />
+              <div class="award-img-fallback" aria-hidden="true">Onyx Hex</div>
+            </div>
+            <div class="award-meta">
+              <h2 class="award-title">Onyx Hex</h2>
+              <p class="award-price">$620</p>
+              <span class="award-quick-action">+ Inspect &amp; Add</span>
+            </div>
+          </article>
+
+          <article class="award-card" data-product-index="3" tabindex="0">
+            <div class="award-img-wrap">
+              <img
+                class="award-img"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260627_215521_100b78bd-d24a-4225-b2e8-5bb30d44af73_min.webp"
+                alt="Shadow Sigil handcrafted ring"
+                referrerpolicy="no-referrer"
+              />
+              <div class="award-img-fallback" aria-hidden="true">Shadow Sigil</div>
+            </div>
+            <div class="award-meta">
+              <h2 class="award-title">Shadow Sigil</h2>
+              <p class="award-price">$740</p>
+              <span class="award-quick-action">+ Inspect &amp; Add</span>
+            </div>
+          </article>
+
+          <article class="award-card" data-product-index="4" tabindex="0">
+            <div class="award-img-wrap">
+              <img
+                class="award-img"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_144408_92b74dc4-ca69-412a-acfd-304f9b29eb5e_min.webp"
+                alt="Eclipse Band handcrafted ring"
+                referrerpolicy="no-referrer"
+              />
+              <div class="award-img-fallback" aria-hidden="true">Eclipse Band</div>
+            </div>
+            <div class="award-meta">
+              <h2 class="award-title">Eclipse Band</h2>
+              <p class="award-price">$820</p>
+              <span class="award-quick-action">+ Inspect &amp; Add</span>
+            </div>
+          </article>
+
+          <article class="award-card" data-product-index="5" tabindex="0">
+            <div class="award-img-wrap">
+              <img
+                class="award-img"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_145142_ed02063b-d983-47d2-b60b-4b4a5a3448bd_min.webp"
+                alt="Matte Skull handcrafted ring"
+                referrerpolicy="no-referrer"
+              />
+              <div class="award-img-fallback" aria-hidden="true">Matte Skull</div>
+            </div>
+            <div class="award-meta">
+              <h2 class="award-title">Matte Skull</h2>
+              <p class="award-price">$950</p>
+              <span class="award-quick-action">+ Inspect &amp; Add</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Phase 2 Symmetrical Video Reveal -->
+        <div class="video-scaling-wrapper" id="video-scaling-wrapper">
+          <video
+            id="reveal-video"
+            class="reveal-video"
+            playsinline
+            muted
+            preload="auto"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_122130_8b16d300-75cb-49f5-82ce-afd6b79c2d79.mp4"
+          ></video>
+        </div>
+
+        <div class="carousel-signature">
+          <div class="fx-lightleak-plate">
+            <div class="fx-lightleak fx-lightleak--compact" data-text="Created by Muu Sayed">
+              Created by Muu Sayed
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TWO-COLUMN STATS & COPY SECTION -->
+      <section class="story-section" id="about" aria-label="Craftsmanship and Studio Standards">
+        <div class="story-left">
+          <div class="story-left-top">
+            <h2 class="story-heading" data-fade-slide-in>Made Without Compromise</h2>
+
+            <div class="story-paragraphs">
+              <p class="story-paragraph" data-fade-slide-in>
+                Each ring is forged by a single pair of hands — no factory floor, no
+                assembly line. The material is chosen first; the form follows its
+                nature.
+              </p>
+              <p class="story-paragraph" data-fade-slide-in>
+                We work in oxidized silver, blackened bronze, and raw brass. Weights
+                are deliberate. Edges are left where they fall. Nothing is smoothed
+                for comfort.
+              </p>
+              <p class="story-paragraph" data-fade-slide-in>
+                OYLA exists for those who wear jewelry that means something. Not
+                decoration — declaration. One piece at a time, made to last a
+                lifetime.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-left-bottom" data-fade-slide-in>
+            <button
+              type="button"
+              class="capsule-btn capsule-btn--mobile-full"
+              id="view-collection-btn"
+            >
+              <span>VIEW COLLECTION</span>
+              <span class="capsule-btn-circle" aria-hidden="true"></span>
+            </button>
+
+            <div class="fx-lightleak fx-lightleak--compact" data-text="Created by Muu Sayed">
+              Created by Muu Sayed
+            </div>
+          </div>
+        </div>
+
+        <div class="story-right">
+          <div class="stat-card">
+            <div class="stomp-wrapper">
+              <div class="stomp-stack stack-a">
+                <h1 class="heading-style-h1" aria-hidden="true">100%</h1>
+                <h1 class="heading-style-h1">100%</h1>
+              </div>
+              <div class="stomp-stack stack-b">
+                <h1 class="heading-style-h1" aria-hidden="true">Handmade</h1>
+                <h1 class="heading-style-h1">Handmade</h1>
+              </div>
+            </div>
+            <p class="detail-paragraph">
+              Every ring crafted by a single artisan, start to finish
+            </p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stomp-wrapper">
+              <div class="stomp-stack stack-a">
+                <h1 class="heading-style-h1" aria-hidden="true">14-92g</h1>
+                <h1 class="heading-style-h1">14-92g</h1>
+              </div>
+              <div class="stomp-stack stack-b">
+                <h1 class="heading-style-h1" aria-hidden="true">Per piece</h1>
+                <h1 class="heading-style-h1">Per piece</h1>
+              </div>
+            </div>
+            <p class="detail-paragraph">
+              Deliberate weight — each ring is a physical presence you feel
+            </p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stomp-wrapper">
+              <div class="stomp-stack stack-a">
+                <h1 class="heading-style-h1" aria-hidden="true">Sterling</h1>
+                <h1 class="heading-style-h1">Sterling</h1>
+              </div>
+              <div class="stomp-stack stack-b">
+                <h1 class="heading-style-h1" aria-hidden="true">&amp; Silver</h1>
+                <h1 class="heading-style-h1">&amp; Silver</h1>
+              </div>
+            </div>
+            <p class="detail-paragraph">
+              Oxidized metals only — no plating, no compromise
+            </p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stomp-wrapper">
+              <div class="stomp-stack stack-a">
+                <h1 class="heading-style-h1" aria-hidden="true">Lifetime</h1>
+                <h1 class="heading-style-h1">Lifetime</h1>
+              </div>
+              <div class="stomp-stack stack-b">
+                <h1 class="heading-style-h1" aria-hidden="true">Guarantee</h1>
+                <h1 class="heading-style-h1">Guarantee</h1>
+              </div>
+            </div>
+            <div>
+              <p class="detail-paragraph">
+                We stand behind every piece we make, forever
+              </p>
+              <p class="card-subtext">Est. OYLA Studio, 2019.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Spacer for Fixed Reveal Effect -->
+    <div class="footer-spacer" id="footer-spacer" aria-hidden="true"></div>
+
+    <!-- 5. FOOTER (Fixed Reveal Pattern) -->
+    <footer class="site-footer" id="site-footer" aria-label="Footer">
+      <div class="footer-grid">
+        <!-- Column 1 — Sign in & Credits -->
+        <div class="footer-col">
+          <button type="button" class="footer-head-link" data-info-modal="signin">
+            Sign in
+          </button>
+          <div class="footer-credits">
+            Handcrafted in small batches<br />
+            OYLA Studio<br />
+            <br />
+            Based in Berlin<br />
+            (c) OYLA 2026<br />
+            All pieces are original designs.
+          </div>
+        </div>
+
+        <!-- Column 2 — Links -->
+        <div class="footer-col">
+          <button type="button" class="footer-head-link" data-info-modal="instagram">
+            Instagram
+          </button>
+          <div class="footer-links-list">
+            <button type="button" class="footer-link" data-info-modal="refund">
+              Refund Policy
+            </button>
+            <button type="button" class="footer-link" data-info-modal="privacy">
+              Privacy Policy
+            </button>
+            <button type="button" class="footer-link" data-info-modal="terms">
+              Terms of Service
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 3 — Newsletter -->
+        <div class="footer-col footer-col--newsletter">
+          <h3 class="footer-newsletter-heading">Newsletter</h3>
+          <p class="footer-newsletter-desc">
+            Join our list. Be first to know new drops. 10% off your first order.
+          </p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input
+              type="email"
+              class="newsletter-input"
+              id="newsletter-email"
+              placeholder="Email"
+              aria-label="Email address"
+              required
+            />
+            <button type="submit" class="capsule-btn">
+              <span>SUBSCRIBE</span>
+              <span class="capsule-btn-circle" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div class="fx-lightleak" data-text="Created by Muu Sayed">
+          Created by Muu Sayed
+        </div>
+        <span class="footer-location-stamp">OYLA Berlin · Est. 2019</span>
+      </div>
+    </footer>
+
+    <!-- Backdrop for Drawers & Modals -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- Navigation Menu Drawer -->
+    <aside
+      class="side-drawer side-drawer--left"
+      id="menu-drawer"
+      aria-label="Studio Navigation Drawer"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <span class="drawer-title">OYLA Berlin</span>
+        <button type="button" class="drawer-close" id="close-menu-btn">CLOSE</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-nav-list">
+          <button type="button" class="drawer-nav-item" data-scroll-target="#hero-section">
+            <span>Measured Purity</span>
+            <span class="drawer-nav-num">01</span>
+          </button>
+          <button type="button" class="drawer-nav-item" data-scroll-target="#collection">
+            <span>Rings Collection</span>
+            <span class="drawer-nav-num">02</span>
+          </button>
+          <button type="button" class="drawer-nav-item" data-scroll-target="#about">
+            <span>Craft &amp; Weights</span>
+            <span class="drawer-nav-num">03</span>
+          </button>
+          <button type="button" class="drawer-nav-item" data-scroll-target="#footer-spacer">
+            <span>Studio &amp; Dispatch</span>
+            <span class="drawer-nav-num">04</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="fx-lightleak fx-lightleak--compact" data-text="Created by Muu Sayed">
+          Created by Muu Sayed
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bag Drawer -->
+    <aside
+      class="side-drawer"
+      id="bag-drawer"
+      aria-label="Shopping Bag"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <span class="drawer-title">Your Bag</span>
+        <button type="button" class="drawer-close" id="close-bag-btn">CLOSE</button>
+      </div>
+
+      <div class="drawer-body" id="bag-items-container"></div>
+
+      <div class="drawer-footer" id="bag-footer">
+        <div class="bag-total-row">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">$0</span>
+        </div>
+        <button
+          type="button"
+          class="capsule-btn capsule-btn--mobile-full"
+          id="bag-checkout-btn"
+        >
+          <span>REQUEST STUDIO ORDER</span>
+          <span class="capsule-btn-circle" aria-hidden="true"></span>
+        </button>
+        <p class="newsletter-feedback" id="bag-feedback" role="status"></p>
+      </div>
+    </aside>
+
+    <!-- Product Detail / Studio Info Modal -->
+    <div
+      class="center-modal"
+      id="center-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="drawer-header" style="margin-bottom: 24px">
+        <span class="drawer-title" id="modal-title">Ring Detail</span>
+        <button type="button" class="drawer-close" id="close-modal-btn">CLOSE</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+
+    <!-- GSAP 3.12.5 + ScrollTrigger + Lenis Smooth Scroll from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ===================================================================
+           CATALOG DATA
+           =================================================================== */
+        var PRODUCTS = [
+          {
+            name: 'Obsidian Coil',
+            price: 480,
+            weight: '28g',
+            metal: 'Oxidized 925 Sterling Silver',
+            desc: 'Tightly wound spiral band forged in heavy gauge sterling silver with a darkened patina.',
+            img: 'https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_144408_92b74dc4-ca69-412a-acfd-304f9b29eb5e_min.webp',
+          },
+          {
+            name: 'Void Arc',
+            price: 560,
+            weight: '34g',
+            metal: 'Blackened Bronze & Silver',
+            desc: 'Architectural open-bridge silhouette with unpolished inner facets and sharp outer bevels.',
+            img: 'https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_145142_ed02063b-d983-47d2-b60b-4b4a5a3448bd_min.webp',
+          },
+          {
+            name: 'Onyx Hex',
+            price: 620,
+            weight: '42g',
+            metal: 'Oxidized 925 Sterling Silver',
+            desc: 'Six-sided hand-filed bezel anchoring raw matte obsidian into solid cast silver.',
+            img: 'https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_144747_f21bc119-e460-45be-a071-851291bd71c5_min.webp',
+          },
+          {
+            name: 'Shadow Sigil',
+            price: 740,
+            weight: '56g',
+            metal: 'Deep-Etched Sterling Silver',
+            desc: 'Monumental signet ring bearing hand-carved relief striations left raw from the forge.',
+            img: 'https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260627_215521_100b78bd-d24a-4225-b2e8-5bb30d44af73_min.webp',
+          },
+          {
+            name: 'Eclipse Band',
+            price: 820,
+            weight: '64g',
+            metal: 'Raw Brass & Oxidized Silver',
+            desc: 'Dual-metal heavy profile casting warm brass undertones through blackened sterling walls.',
+            img: 'https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_144408_92b74dc4-ca69-412a-acfd-304f9b29eb5e_min.webp',
+          },
+          {
+            name: 'Matte Skull',
+            price: 950,
+            weight: '92g',
+            metal: 'Solid Cast 925 Silver',
+            desc: 'Our heaviest studio signature — lost-wax cast in small batches at 92 grams.',
+            img: 'https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260628_145142_ed02063b-d983-47d2-b60b-4b4a5a3448bd_min.webp',
+          },
+        ];
+
+        /* ===================================================================
+           IMAGE FALLBACK HANDLER
+           =================================================================== */
+        document.querySelectorAll('.award-img').forEach(function (img) {
+          img.addEventListener('error', function () {
+            img.style.display = 'none';
+            var fb = img.parentElement && img.parentElement.querySelector('.award-img-fallback');
+            if (fb) fb.style.display = 'flex';
+          });
+        });
+
+        /* ===================================================================
+           TEXT SPLITTING (Hero chars, Stat chars, Detail words)
+           =================================================================== */
+        var heroChars = [];
+
+        function splitHeroText() {
+          var lineInners = document.querySelectorAll('.hero-title-line-inner');
+          heroChars = [];
+          lineInners.forEach(function (inner) {
+            var text = inner.textContent || '';
+            inner.textContent = '';
+            for (var i = 0; i < text.length; i++) {
+              var ch = text[i];
+              var span = document.createElement('span');
+              span.className = ch === ' ' ? 'hero-char hero-char-space' : 'hero-char';
+              span.textContent = ch === ' ' ? '\u00A0' : ch;
+              inner.appendChild(span);
+              heroChars.push(span);
+            }
+          });
+        }
+
+        function splitStatText() {
+          document.querySelectorAll('.stomp-stack .heading-style-h1:last-child').forEach(function (h1) {
+            var text = h1.textContent || '';
+            h1.textContent = '';
+            for (var i = 0; i < text.length; i++) {
+              var ch = text[i];
+              var span = document.createElement('span');
+              span.className = ch === ' ' ? 'stat-char stat-char-space' : 'stat-char';
+              span.textContent = ch === ' ' ? '\u00A0' : ch;
+              h1.appendChild(span);
+            }
+          });
+
+          document.querySelectorAll('.detail-paragraph').forEach(function (p) {
+            var words = (p.textContent || '').trim().split(/\s+/);
+            p.textContent = '';
+            words.forEach(function (word, idx) {
+              var span = document.createElement('span');
+              span.className = 'detail-word';
+              span.textContent = word;
+              p.appendChild(span);
+              if (idx < words.length - 1) {
+                p.appendChild(document.createTextNode(' '));
+              }
+            });
+          });
+        }
+
+        /* ===================================================================
+           HIGGSFIELD PROXY VIDEO REFRESH (keeps CDN fallback if offline)
+           =================================================================== */
+        function refreshVideoFromProxy(videoEl, shareUrl) {
+          if (!videoEl) return;
+          fetch('/api/higgsfield-video?url=' + encodeURIComponent(shareUrl))
+            .then(function (res) {
+              return res.ok ? res.json() : null;
+            })
+            .then(function (data) {
+              if (data && data.success && data.url && videoEl.src !== data.url) {
+                var wasReady = videoEl.readyState >= 2;
+                if (!wasReady) {
+                  videoEl.src = data.url;
+                  videoEl.load();
+                }
+              }
+            })
+            .catch(function () {
+              /* Silently preserve hardcoded CloudFront fallback URL */
+            });
+        }
+
+        /* ===================================================================
+           SCROLL-DRIVEN VIDEO SCRUBBING WITH !video.seeking GUARD
+           =================================================================== */
+        var heroSection = document.getElementById('hero-section');
+        var heroSticky = document.getElementById('hero-sticky');
+        var heroVideo = document.getElementById('hero-video');
+        var heroDiscoverBtn = document.getElementById('hero-discover-btn');
+        var heroSignature = document.getElementById('hero-signature');
+
+        var heroCurrentTime = 0;
+        var heroTargetTime = 0;
+
+        var revealVideo = document.getElementById('reveal-video');
+        var revealCurrentTime = 0;
+        var revealTargetTime = 0;
+        var revealProgress = 0;
+
+        if (heroVideo) {
+          heroVideo.pause();
+          heroVideo.addEventListener('loadeddata', function () {
+            if (heroSticky) heroSticky.classList.add('video-ready');
+            heroVideo.pause();
+          });
+        }
+
+        if (revealVideo) {
+          revealVideo.pause();
+          revealVideo.addEventListener('loadeddata', function () {
+            revealVideo.pause();
+          });
+        }
+
+        function updateHeroExitAnimation(progress) {
+          if (progress <= 0.8) {
+            heroChars.forEach(function (ch) {
+              ch.style.opacity = '1';
+              ch.style.filter = 'blur(0px)';
+              ch.style.transform = 'translateY(0px)';
+            });
+            if (heroDiscoverBtn) {
+              heroDiscoverBtn.style.opacity = '1';
+              heroDiscoverBtn.style.transform = 'translateY(0px)';
+            }
+            if (heroSignature) {
+              heroSignature.style.opacity = '1';
+              heroSignature.style.filter = 'blur(0px)';
+              heroSignature.style.transform = 'translateY(0px)';
+            }
+            return;
+          }
+
+          var exitNorm = Math.min(1, Math.max(0, (progress - 0.8) / 0.2));
+          var count = heroChars.length || 1;
+
+          heroChars.forEach(function (ch, idx) {
+            var delay = (idx / count) * 0.45;
+            var local = Math.min(1, Math.max(0, (exitNorm - delay) / 0.55));
+            var eased = local * local * local;
+            ch.style.opacity = String(1 - eased);
+            ch.style.filter = 'blur(' + (eased * 10).toFixed(2) + 'px)';
+            ch.style.transform = 'translateY(' + (-eased * 36).toFixed(1) + 'px)';
+          });
+
+          var btnEased = Math.pow(exitNorm, 4);
+          if (heroDiscoverBtn) {
+            heroDiscoverBtn.style.opacity = String(1 - btnEased);
+            heroDiscoverBtn.style.transform = 'translateY(' + (-btnEased * 28).toFixed(1) + 'px)';
+          }
+          if (heroSignature) {
+            heroSignature.style.opacity = String(1 - btnEased);
+            heroSignature.style.filter = 'blur(' + (btnEased * 8).toFixed(2) + 'px)';
+            heroSignature.style.transform = 'translateY(' + (-btnEased * 24).toFixed(1) + 'px)';
+          }
+        }
+
+        var scrollProgressBar = document.getElementById('scroll-progress-bar');
+
+        function updateScrollProgressBar() {
+          if (!scrollProgressBar) return;
+          var maxScroll = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight
+          );
+          var ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          scrollProgressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+
+        function scrubLoop() {
+          updateScrollProgressBar();
+
+          if (heroSection && heroVideo) {
+            var rect = heroSection.getBoundingClientRect();
+            var scrollable = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+            var progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+            if (heroVideo.duration && !Number.isNaN(heroVideo.duration)) {
+              heroTargetTime = progress * heroVideo.duration;
+              heroCurrentTime += (heroTargetTime - heroCurrentTime) * 0.08;
+
+              if (
+                !heroVideo.seeking &&
+                Math.abs(heroVideo.currentTime - heroCurrentTime) > 0.01
+              ) {
+                heroVideo.currentTime = heroCurrentTime;
+              }
+            }
+
+            updateHeroExitAnimation(progress);
+          }
+
+          if (revealVideo && revealVideo.duration && !Number.isNaN(revealVideo.duration)) {
+            revealTargetTime = revealProgress * revealVideo.duration;
+            revealCurrentTime += (revealTargetTime - revealCurrentTime) * 0.08;
+
+            if (
+              !revealVideo.seeking &&
+              Math.abs(revealVideo.currentTime - revealCurrentTime) > 0.01
+            ) {
+              revealVideo.currentTime = revealCurrentTime;
+            }
+          }
+
+          requestAnimationFrame(scrubLoop);
+        }
+
+        /* ===================================================================
+           FOOTER SPACER SYNC
+           =================================================================== */
+        var footerEl = document.getElementById('site-footer');
+        var footerSpacer = document.getElementById('footer-spacer');
+
+        function syncFooterSpacer() {
+          if (footerEl && footerSpacer) {
+            footerSpacer.style.height = footerEl.offsetHeight + 'px';
+          }
+        }
+
+        /* ===================================================================
+           GSAP + SCROLLTRIGGER TIMELINES
+           =================================================================== */
+        function buildScrollTriggers() {
+          if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+            return;
+          }
+
+          gsap.registerPlugin(ScrollTrigger);
+          ScrollTrigger.getAll().forEach(function (t) {
+            t.kill();
+          });
+
+          var awardsSection = document.getElementById('collection');
+          var awardsGrid = document.getElementById('awards-grid');
+          var videoScalingWrapper = document.getElementById('video-scaling-wrapper');
+
+          if (awardsSection && awardsGrid && videoScalingWrapper) {
+            var scrollDistance = Math.max(0, awardsGrid.scrollWidth - window.innerWidth);
+            var phase2Distance = window.innerHeight * 1.4;
+            var totalDistance = Math.max(window.innerHeight, scrollDistance + phase2Distance);
+
+            gsap.set(awardsGrid, { x: 0 });
+            gsap.set(videoScalingWrapper, { width: '0%', pointerEvents: 'none' });
+
+            var tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: awardsSection,
+                start: 'top top',
+                end: '+=' + totalDistance,
+                pin: true,
+                scrub: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            if (scrollDistance > 0) {
+              tl.to(awardsGrid, {
+                x: -scrollDistance,
+                ease: 'none',
+                duration: scrollDistance / totalDistance,
+              });
+            }
+
+            tl.to(videoScalingWrapper, {
+              width: '100%',
+              ease: 'none',
+              duration: phase2Distance / totalDistance,
+              onUpdate: function () {
+                var w = parseFloat(videoScalingWrapper.style.width || '0');
+                revealProgress = Math.min(1, Math.max(0, w / 100));
+                videoScalingWrapper.style.pointerEvents = w > 1 ? 'auto' : 'none';
+              },
+            });
+          }
+
+          var fadeEls = gsap.utils.toArray('[data-fade-slide-in]');
+          if (fadeEls.length) {
+            gsap.fromTo(
+              fadeEls,
+              { autoAlpha: 0, y: 20 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: '.story-left',
+                  start: 'top 78%',
+                  once: true,
+                },
+              }
+            );
+          }
+
+          document.querySelectorAll('.stat-card').forEach(function (card) {
+            var chars = card.querySelectorAll('.stat-char');
+            var words = card.querySelectorAll('.detail-word');
+
+            if (chars.length) {
+              gsap.fromTo(
+                chars,
+                { autoAlpha: 0, y: 24 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.65,
+                  stagger: 0.025,
+                  ease: 'power3.out',
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    once: true,
+                  },
+                }
+              );
+            }
+
+            if (words.length) {
+              gsap.fromTo(
+                words,
+                { autoAlpha: 0, y: 12 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.55,
+                  stagger: 0.03,
+                  ease: 'power2.out',
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top 75%',
+                    once: true,
+                  },
+                }
+              );
+            }
+          });
+
+          ScrollTrigger.refresh();
+        }
+
+        /* ===================================================================
+           INTERACTIVE BAG, MENU, PRODUCT INSPECTOR & NEWSLETTER
+           =================================================================== */
+        var bag = [];
+        var backdrop = document.getElementById('drawer-backdrop');
+        var menuDrawer = document.getElementById('menu-drawer');
+        var bagDrawer = document.getElementById('bag-drawer');
+        var centerModal = document.getElementById('center-modal');
+        var modalTitle = document.getElementById('modal-title');
+        var modalBody = document.getElementById('modal-body');
+        var openBagBtn = document.getElementById('open-bag-btn');
+        var openMenuBtn = document.getElementById('open-menu-btn');
+
+        function closeAllOverlays() {
+          if (backdrop) backdrop.classList.remove('is-open');
+          if (menuDrawer) {
+            menuDrawer.classList.remove('is-open');
+            menuDrawer.setAttribute('aria-hidden', 'true');
+          }
+          if (bagDrawer) {
+            bagDrawer.classList.remove('is-open');
+            bagDrawer.setAttribute('aria-hidden', 'true');
+          }
+          if (centerModal) {
+            centerModal.classList.remove('is-open');
+            centerModal.setAttribute('aria-hidden', 'true');
+          }
+          if (openMenuBtn) openMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderBag() {
+          var container = document.getElementById('bag-items-container');
+          var subtotalEl = document.getElementById('bag-subtotal');
+          var totalCount = bag.reduce(function (sum, item) {
+            return sum + item.qty;
+          }, 0);
+          var subtotal = bag.reduce(function (sum, item) {
+            return sum + item.price * item.qty;
+          }, 0);
+
+          if (openBagBtn) {
+            openBagBtn.textContent = totalCount > 0 ? '[ BAG · ' + totalCount + ' ]' : '[ BAG ]';
+          }
+          if (subtotalEl) {
+            subtotalEl.textContent = '$' + subtotal.toLocaleString();
+          }
+
+          if (!container) return;
+          if (bag.length === 0) {
+            container.innerHTML =
+              '<p style="font-size:16px;opacity:0.65;line-height:1.5;">Your bag is currently empty. Select any ring from the collection to inspect its weight and sizing.</p>';
+            return;
+          }
+
+          container.innerHTML = '';
+          var list = document.createElement('div');
+          list.className = 'bag-items';
+
+          bag.forEach(function (item, idx) {
+            var row = document.createElement('div');
+            row.className = 'bag-item';
+
+            var img = document.createElement('img');
+            img.className = 'bag-item-img';
+            img.src = item.img;
+            img.alt = item.name;
+            img.referrerPolicy = 'no-referrer';
+
+            var info = document.createElement('div');
+            var title = document.createElement('div');
+            title.className = 'bag-item-name';
+            title.textContent = item.name;
+
+            var meta = document.createElement('div');
+            meta.className = 'bag-item-meta';
+            meta.textContent = 'Size ' + item.size + ' · $' + item.price;
+
+            var qtyBar = document.createElement('div');
+            qtyBar.className = 'bag-qty';
+
+            var minus = document.createElement('button');
+            minus.type = 'button';
+            minus.textContent = '−';
+            minus.setAttribute('aria-label', 'Decrease quantity');
+            minus.addEventListener('click', function () {
+              if (item.qty > 1) {
+                item.qty -= 1;
+              } else {
+                bag.splice(idx, 1);
+              }
+              renderBag();
+            });
+
+            var count = document.createElement('span');
+            count.textContent = String(item.qty);
+            count.style.fontVariantNumeric = 'tabular-nums';
+
+            var plus = document.createElement('button');
+            plus.type = 'button';
+            plus.textContent = '+';
+            plus.setAttribute('aria-label', 'Increase quantity');
+            plus.addEventListener('click', function () {
+              item.qty += 1;
+              renderBag();
+            });
+
+            qtyBar.appendChild(minus);
+            qtyBar.appendChild(count);
+            qtyBar.appendChild(plus);
+            info.appendChild(title);
+            info.appendChild(meta);
+            info.appendChild(qtyBar);
+
+            var lineTotal = document.createElement('div');
+            lineTotal.style.fontWeight = '500';
+            lineTotal.style.fontVariantNumeric = 'tabular-nums';
+            lineTotal.textContent = '$' + (item.price * item.qty).toLocaleString();
+
+            row.appendChild(img);
+            row.appendChild(info);
+            row.appendChild(lineTotal);
+            list.appendChild(row);
+          });
+
+          container.appendChild(list);
+        }
+
+        function openBagDrawer() {
+          closeAllOverlays();
+          renderBag();
+          if (backdrop) backdrop.classList.add('is-open');
+          if (bagDrawer) {
+            bagDrawer.classList.add('is-open');
+            bagDrawer.setAttribute('aria-hidden', 'false');
+          }
+        }
+
+        function openMenuDrawer() {
+          closeAllOverlays();
+          if (backdrop) backdrop.classList.add('is-open');
+          if (menuDrawer) {
+            menuDrawer.classList.add('is-open');
+            menuDrawer.setAttribute('aria-hidden', 'false');
+          }
+          if (openMenuBtn) openMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function openProductModal(productIndex) {
+          var product = PRODUCTS[productIndex];
+          if (!product || !centerModal || !modalTitle || !modalBody) return;
+
+          closeAllOverlays();
+          modalTitle.textContent = product.name;
+          var selectedSize = '56 mm';
+          var sizes = ['52 mm', '54 mm', '56 mm', '58 mm', '60 mm', '62 mm'];
+
+          modalBody.innerHTML = '';
+          var grid = document.createElement('div');
+          grid.className = 'modal-product-grid';
+
+          var img = document.createElement('img');
+          img.className = 'modal-product-img';
+          img.src = product.img;
+          img.alt = product.name;
+          img.referrerPolicy = 'no-referrer';
+
+          var details = document.createElement('div');
+          var priceEl = document.createElement('p');
+          priceEl.style.fontSize = '22px';
+          priceEl.style.fontWeight = '500';
+          priceEl.style.fontVariantNumeric = 'tabular-nums';
+          priceEl.textContent = '$' + product.price;
+
+          var specEl = document.createElement('p');
+          specEl.style.fontSize = '13px';
+          specEl.style.opacity = '0.68';
+          specEl.style.marginTop = '6px';
+          specEl.textContent = product.metal + ' · ' + product.weight;
+
+          var descEl = document.createElement('p');
+          descEl.style.fontSize = '16px';
+          descEl.style.lineHeight = '1.45';
+          descEl.style.marginTop = '16px';
+          descEl.textContent = product.desc;
+
+          var sizeLabel = document.createElement('p');
+          sizeLabel.style.fontSize = '12px';
+          sizeLabel.style.textTransform = 'uppercase';
+          sizeLabel.style.letterSpacing = '0.08em';
+          sizeLabel.style.marginTop = '18px';
+          sizeLabel.textContent = 'Select Ring Size (EU Circumference)';
+
+          var sizeWrap = document.createElement('div');
+          sizeWrap.className = 'size-selector';
+          sizes.forEach(function (sz) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = sz === selectedSize ? 'size-btn is-active' : 'size-btn';
+            btn.textContent = sz;
+            btn.addEventListener('click', function () {
+              selectedSize = sz;
+              sizeWrap.querySelectorAll('.size-btn').forEach(function (b) {
+                b.classList.toggle('is-active', b === btn);
+              });
+            });
+            sizeWrap.appendChild(btn);
+          });
+
+          var addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'capsule-btn';
+          addBtn.innerHTML =
+            '<span>ADD TO BAG</span><span class="capsule-btn-circle" aria-hidden="true"></span>';
+          addBtn.addEventListener('click', function () {
+            var existing = bag.find(function (b) {
+              return b.name === product.name && b.size === selectedSize;
+            });
+            if (existing) {
+              existing.qty += 1;
+            } else {
+              bag.push({
+                name: product.name,
+                price: product.price,
+                size: selectedSize,
+                img: product.img,
+                qty: 1,
+              });
+            }
+            openBagDrawer();
+          });
+
+          details.appendChild(priceEl);
+          details.appendChild(specEl);
+          details.appendChild(descEl);
+          details.appendChild(sizeLabel);
+          details.appendChild(sizeWrap);
+          details.appendChild(addBtn);
+          grid.appendChild(img);
+          grid.appendChild(details);
+          modalBody.appendChild(grid);
+
+          if (backdrop) backdrop.classList.add('is-open');
+          centerModal.classList.add('is-open');
+          centerModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function openInfoModal(type) {
+          if (!centerModal || !modalTitle || !modalBody) return;
+          closeAllOverlays();
+
+          var contentMap = {
+            signin: {
+              title: 'Client Access',
+              body: '<p style="font-size:17px;line-height:1.5;margin-bottom:18px;">Enter your Berlin studio order email to receive a private dispatch link.</p><form id="signin-modal-form" class="newsletter-form" style="max-width:100%"><input type="email" required placeholder="Email" class="newsletter-input" /><button type="submit" class="capsule-btn"><span>SEND LINK</span><span class="capsule-btn-circle"></span></button></form><p id="signin-modal-msg" class="newsletter-feedback"></p>',
+            },
+            instagram: {
+              title: 'OYLA Studio Archive',
+              body: '<p style="font-size:17px;line-height:1.55;">Follow studio castings, wax carvings, and small-batch oxidized silver releases from Berlin at <strong>@oyla.studio</strong>.</p>',
+            },
+            refund: {
+              title: 'Refund Policy',
+              body: '<p style="font-size:17px;line-height:1.55;">Every OYLA piece is cast and hand-finished to order in Berlin. Unworn rings in original presentation packaging may be exchanged for sizing or studio credit within 14 days of delivery.</p>',
+            },
+            privacy: {
+              title: 'Privacy Policy',
+              body: '<p style="font-size:17px;line-height:1.55;">OYLA Studio collects only the details required to fulfill bespoke sizing requests and studio drop announcements. Client records are never shared with third parties.</p>',
+            },
+            terms: {
+              title: 'Terms of Service',
+              body: '<p style="font-size:17px;line-height:1.55;">All designs are original OYLA Studio works forged since 2019. Each ring carries a lifetime structural guarantee covering casting integrity and natural patina restoration.</p>',
+            },
+          };
+
+          var info = contentMap[type] || contentMap.terms;
+          modalTitle.textContent = info.title;
+          modalBody.innerHTML = info.body;
+
+          var signinForm = document.getElementById('signin-modal-form');
+          if (signinForm) {
+            signinForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var msg = document.getElementById('signin-modal-msg');
+              if (msg) msg.textContent = 'If an order exists for this address, a dispatch link is on its way.';
+            });
+          }
+
+          if (backdrop) backdrop.classList.add('is-open');
+          centerModal.classList.add('is-open');
+          centerModal.setAttribute('aria-hidden', 'false');
+        }
+
+        /* Wire interactive buttons */
+        if (openBagBtn) openBagBtn.addEventListener('click', openBagDrawer);
+        if (openMenuBtn) openMenuBtn.addEventListener('click', openMenuDrawer);
+        if (backdrop) backdrop.addEventListener('click', closeAllOverlays);
+
+        var closeBagBtn = document.getElementById('close-bag-btn');
+        if (closeBagBtn) closeBagBtn.addEventListener('click', closeAllOverlays);
+
+        var closeMenuBtn = document.getElementById('close-menu-btn');
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeAllOverlays);
+
+        var closeModalBtn = document.getElementById('close-modal-btn');
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeAllOverlays);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeAllOverlays();
+        });
+
+        document.querySelectorAll('.award-card').forEach(function (card) {
+          var idx = Number(card.getAttribute('data-product-index'));
+          card.addEventListener('click', function () {
+            openProductModal(idx);
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProductModal(idx);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-info-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openInfoModal(btn.getAttribute('data-info-modal'));
+          });
+        });
+
+        /* ===================================================================
+           LENIS SMOOTH SCROLL + 3D CARD TILT & SPECULAR SHINE
+           =================================================================== */
+        var lenis = null;
+        var prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function initLenisSmoothScroll() {
+          if (prefersReducedMotion || typeof Lenis === 'undefined') return;
+          lenis = new Lenis({
+            duration: 1.25,
+            easing: function (t) {
+              return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+            },
+            smoothWheel: true,
+            wheelMultiplier: 0.95,
+            touchMultiplier: 1.4,
+          });
+
+          if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add(function (time) {
+              lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+          } else {
+            function rafLenis(time) {
+              lenis.raf(time);
+              requestAnimationFrame(rafLenis);
+            }
+            requestAnimationFrame(rafLenis);
+          }
+        }
+
+        function smoothScrollToTarget(target) {
+          if (lenis) {
+            lenis.scrollTo(target, { duration: 1.3 });
+          } else if (typeof target === 'number') {
+            window.scrollTo({ top: target, behavior: 'smooth' });
+          } else if (target && target.scrollIntoView) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+
+        function initCardTilt() {
+          var canHover =
+            !prefersReducedMotion &&
+            window.matchMedia &&
+            window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+          if (!canHover) return;
+
+          document.querySelectorAll('.award-card').forEach(function (card) {
+            var imgWrap = card.querySelector('.award-img-wrap');
+            if (!imgWrap) return;
+
+            card.addEventListener('pointermove', function (e) {
+              var rect = card.getBoundingClientRect();
+              var x = e.clientX - rect.left;
+              var y = e.clientY - rect.top;
+              var px = (x / rect.width) * 100;
+              var py = (y / rect.height) * 100;
+              var rotateY = ((x / rect.width) - 0.5) * 16;
+              var rotateX = ((y / rect.height) - 0.5) * -14;
+
+              card.style.setProperty('--mx', px.toFixed(1) + '%');
+              card.style.setProperty('--my', py.toFixed(1) + '%');
+              imgWrap.style.transform =
+                'rotateX(' +
+                rotateX.toFixed(2) +
+                'deg) rotateY(' +
+                rotateY.toFixed(2) +
+                'deg) translateZ(14px)';
+            });
+
+            card.addEventListener('pointerleave', function () {
+              imgWrap.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            });
+          });
+        }
+
+        document.querySelectorAll('[data-scroll-target]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var selector = btn.getAttribute('data-scroll-target');
+            closeAllOverlays();
+            var target = selector && document.querySelector(selector);
+            if (target) {
+              smoothScrollToTarget(target);
+            } else {
+              smoothScrollToTarget(document.documentElement.scrollHeight);
+            }
+          });
+        });
+
+        var navAboutLink = document.getElementById('nav-about-link');
+        if (navAboutLink) {
+          navAboutLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            var target = document.getElementById('about');
+            if (target) smoothScrollToTarget(target);
+          });
+        }
+
+        var headerLogo = document.querySelector('.header-logo');
+        if (headerLogo) {
+          headerLogo.addEventListener('click', function (e) {
+            e.preventDefault();
+            smoothScrollToTarget(0);
+          });
+        }
+
+        if (heroDiscoverBtn) {
+          heroDiscoverBtn.addEventListener('click', function () {
+            smoothScrollToTarget(document.documentElement.scrollHeight);
+          });
+        }
+
+        var viewCollectionBtn = document.getElementById('view-collection-btn');
+        if (viewCollectionBtn) {
+          viewCollectionBtn.addEventListener('click', function () {
+            var target = document.getElementById('collection');
+            if (target) smoothScrollToTarget(target);
+          });
+        }
+
+        var bagCheckoutBtn = document.getElementById('bag-checkout-btn');
+        if (bagCheckoutBtn) {
+          bagCheckoutBtn.addEventListener('click', function () {
+            var fb = document.getElementById('bag-feedback');
+            if (bag.length === 0) {
+              if (fb) fb.textContent = 'Add a ring to your bag before requesting an order.';
+              return;
+            }
+            if (fb) {
+              fb.textContent =
+                'Studio reservation prepared (' +
+                bag.length +
+                ' selection). Forged to order in Berlin.';
+            }
+            bag = [];
+            renderBag();
+          });
+        }
+
+        var newsletterForm = document.getElementById('newsletter-form');
+        var newsletterEmail = document.getElementById('newsletter-email');
+        var newsletterFeedback = document.getElementById('newsletter-feedback');
+        if (newsletterForm && newsletterEmail && newsletterFeedback) {
+          newsletterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = newsletterEmail.value.trim();
+            if (!val || val.indexOf('@') === -1 || val.indexOf('.') === -1) {
+              newsletterFeedback.textContent = 'Please enter a valid email address.';
+              return;
+            }
+            newsletterFeedback.textContent = "You're on the list. Welcome.";
+            newsletterEmail.value = '';
+          });
+        }
+
+        /* ===================================================================
+           INITIALIZATION & RESIZE HANDLING
+           =================================================================== */
+        var lastWidth = window.innerWidth;
+        var resizeTimer = null;
+
+        function initApp() {
+          splitHeroText();
+          splitStatText();
+          syncFooterSpacer();
+          renderBag();
+          initCardTilt();
+          requestAnimationFrame(scrubLoop);
+
+          refreshVideoFromProxy(heroVideo, 'https://higgsfield.ai/s/keldUFnImRA');
+          refreshVideoFromProxy(revealVideo, 'https://higgsfield.ai/s/iK6bYyCxd0I');
+
+          var startAnimations = function () {
+            syncFooterSpacer();
+            buildScrollTriggers();
+            initLenisSmoothScroll();
+          };
+
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(startAnimations);
+          } else {
+            startAnimations();
+          }
+        }
+
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            syncFooterSpacer();
+            if (window.innerWidth !== lastWidth) {
+              lastWidth = window.innerWidth;
+              buildScrollTriggers();
+            }
+          }, 200);
+        });
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+          initApp();
+        }
+      })();
+    </script>
+  </body>
+</html>
